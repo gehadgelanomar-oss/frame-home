@@ -3718,5 +3718,30 @@ setInterval(function(){curKey='';apply();},30*60*1000);
 setTimeout(apply,800);
 window.__occ={apply:function(){curKey="";apply();},cur:function(){return cur;},detect:detect,nowYMD:nowYMD,eidDay:function(){var t=nowYMD(),h=hj(Date.UTC(t.y,t.m,t.d));return !!h&&((h.m===10&&h.d<=3)||(h.m===12&&h.d>=10&&h.d<=13));}};
 })();
-</script></body>
+</script><script id="v7updjs">/* v7 self-update client: boot-ok ping, reload when the server swapped the page, one-time "what's new" message */
+(function(){
+var T0=Date.now(),BASE='http://127.0.0.1:8080/api/';
+function ld(p,cb){try{var s=document.createElement('script');s.src=BASE+p+(p.indexOf('?')<0?'?':'&')+'t='+Date.now();s.onload=function(){s.remove();try{cb()}catch(e){}};s.onerror=function(){s.remove()};document.body.appendChild(s);}catch(e){}}
+function px(p){try{var i=new Image();i.src=BASE+p+(p.indexOf('?')<0?'?':'&')+'x='+Date.now();}catch(e){}}
+setTimeout(function(){px('boot-ok?t='+T0)},20000);
+setInterval(function(){ld('upd-state.js',function(){var m=(window.FRAMEUPDSTATE||{}).m;if(m&&m>T0+5000)location.reload();})},60000);
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function sec(t,col,sym,a){if(!a||!a.length)return'';var h='<div style="margin-top:20px"><div style="font-size:27px;font-weight:700;color:'+col+'">'+t+'</div>';
+ a.slice(0,8).forEach(function(x){h+='<div style="font-size:25px;line-height:1.55;margin-top:8px;color:#eef0f6;display:flex;gap:12px"><span style="color:'+col+';font-weight:700">'+sym+'</span><span>'+esc(x)+'</span></div>'});
+ if(a.length>8)h+='<div style="font-size:22px;color:#9aa3b8;margin-top:6px">و '+(a.length-8)+' حاجات تانية</div>';return h+'</div>';}
+var shown=false;
+function show(u){if(shown||document.getElementById('updMsg'))return;shown=true;
+ var d=document.createElement('div');d.id='updMsg';
+ d.style.cssText='position:fixed;left:50px;right:50px;top:150px;z-index:100000;direction:rtl;text-align:right;padding:34px 38px 30px;border-radius:30px;background:rgba(8,10,20,.95);border:2px solid #d4af37;box-shadow:0 20px 80px rgba(0,0,0,.85),0 0 40px rgba(212,175,55,.25);color:#fff;font-family:inherit;max-height:900px;overflow:hidden';
+ d.innerHTML='<div style="font-size:38px;font-weight:800;color:#f2d680">✦ الفريم اتحدّث</div><div style="font-size:23px;color:#9aa3b8;margin-top:6px">النسخة '+esc(u.ver)+(u.date?' · '+esc(u.date):'')+'</div>'+(u.title?'<div style="font-size:28px;margin-top:14px;color:#fff">'+esc(u.title)+'</div>':'')+
+ sec('اتضاف','#5fd68a','+',u.added)+sec('اتشال','#ff7b7b','−',u.removed)+sec('اتعدّل','#7db4ff','•',u.changed)+'<div style="font-size:20px;color:#7d869b;margin-top:22px;text-align:center">الرسالة دي بتظهر مرة واحدة · اضغط عشان تقفلها</div>';
+ function close(){if(d.parentNode)d.parentNode.removeChild(d)}
+ d.onclick=close;document.body.appendChild(d);setTimeout(close,90000);px('update-ack');}
+function check(){if(shown)return;var h=new Date().getHours();if(h<6||h>=23)return;
+ ld('update-msg.js',function(){var u=window.FRAMEUPD;if(u&&u.ver)show(u);});}
+setTimeout(check,25000);setInterval(check,180000);
+window.__upd={show:show,check:check};
+})();
+</script>
+</body>
 </html>
