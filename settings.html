@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0d0a"><title>إعدادات الفريم</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;background:#0f0d0a;color:#f4ede0;padding:0 0 100px}
+.hd{padding:22px 18px 16px;background:linear-gradient(160deg,#2a2114,#0f0d0a);border-bottom:1px solid rgba(217,185,122,.25)}
+.hd small{color:#d9b97a;font-size:13px}.hd input{display:block;width:100%;margin-top:6px;background:transparent;border:none;border-bottom:1px dashed rgba(217,185,122,.35);color:#f4ede0;font:inherit;font-size:23px;font-weight:700;padding:2px 0}
+.hd p{color:rgba(244,237,224,.6);font-size:13px;margin-top:8px}
+.st{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;padding:3px 10px;border-radius:20px;color:#8fd19e;background:rgba(143,209,158,.1);border:1px solid rgba(143,209,158,.3)}
+.st:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.st.bad{color:#ef9a8a;background:rgba(239,154,138,.1);border-color:rgba(239,154,138,.3)}
+.sec{margin:14px 14px 0;background:#1a1610;border:1px solid rgba(217,185,122,.18);border-radius:16px;padding:14px}
+.sec h2{font-size:16px;color:#d9b97a;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h2 i{font-style:normal;width:26px;height:26px;border-radius:8px;background:rgba(217,185,122,.14);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:15px}
+.sec h2+.row{border-top:none}
+.row>span small{display:block;font-size:12px;color:rgba(244,237,224,.5)}
+select,input[type=text],input[type=time],input[type=date],input[type=url]{background:#0f0d0a;color:#f4ede0;border:1px solid rgba(217,185,122,.3);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;max-width:60%}
+.tg{width:48px;height:28px;border-radius:14px;background:#3a3226;position:relative;flex:none;cursor:pointer}
+.tg:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#bbb;transition:.2s}
+.tg.on{background:#d9b97a}.tg.on:after{right:23px;background:#1a1610}
+.th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.th div{border-radius:10px;height:64px;position:relative;border:2px solid transparent;overflow:hidden;cursor:pointer}
+.th div b{position:absolute;bottom:0;left:0;right:0;font-size:11px;font-weight:600;text-align:center;background:rgba(0,0,0,.55);color:#fff;padding:2px 0}
+.th div.sel{border-color:#d9b97a;box-shadow:0 0 0 3px rgba(217,185,122,.4)}
+.seg{display:flex;background:#0f0d0a;border-radius:10px;padding:3px;gap:3px;flex:none}
+.seg span{padding:7px 10px;border-radius:8px;font-size:13px;color:rgba(244,237,224,.7);cursor:pointer;white-space:nowrap}
+.seg span.on{background:#d9b97a;color:#1a1610;font-weight:700}
+.bd{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
+.bd .av{width:34px;height:34px;border-radius:50%;background:rgba(217,185,122,.15);display:flex;align-items:center;justify-content:center;color:#d9b97a;font-weight:700}
+.bd .nm{flex:1}.bd .nm small{display:block;color:rgba(244,237,224,.5);font-size:12px}
+.x{color:#ef9a8a;font-size:13px;cursor:pointer;padding:6px}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add input[type=text]{flex:1;min-width:120px;max-width:none}
+.btn2{background:transparent;color:#d9b97a;border:1px dashed rgba(217,185,122,.5);border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+.up{display:block;text-align:center;background:rgba(217,185,122,.12);border:1px dashed rgba(217,185,122,.6);border-radius:12px;padding:16px;color:#d9b97a;font-size:16px;font-weight:700;cursor:pointer}
+.up input{display:none}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.pg div{position:relative;padding-top:100%;border-radius:8px;overflow:hidden;background:#0f0d0a}
+.pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg b{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer}
+.bar{height:6px;background:#0f0d0a;border-radius:3px;margin-top:10px;overflow:hidden;display:none}.bar i{display:block;height:100%;width:0;background:#d9b97a;transition:width .3s}
+.step{display:flex;gap:10px;padding:7px 0;font-size:14px;line-height:1.6}
+.step b{flex:none;width:24px;height:24px;border-radius:50%;background:#d9b97a;color:#1a1610;display:flex;align-items:center;justify-content:center;font-size:13px}
+.save{position:fixed;left:14px;right:14px;bottom:16px;background:#d9b97a;color:#1a1610;border:none;border-radius:14px;padding:15px;font:inherit;font-size:17px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.save:disabled{opacity:.6}
+.note{font-size:12px;color:rgba(244,237,224,.5);margin-top:8px;line-height:1.6}
+#toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#2f6b3a;color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:9;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}#toast.err{background:#9c2a2a}
+a{color:#d9b97a}
+</style></head><body>
+<div class="hd"><small>فريم الصور الذكي</small><input id="name" placeholder="اسم الفريم"><p>اضبط اللي تحبه ودوس "حفظ"، والفريم يتحدّث خلال ثواني</p><span class="st" id="conn">جارِ الاتصال بالفريم…</span></div>
+
+<div class="sec"><h2><i>✨</i>اسمك على الفريم</h2>
+ <div class="row"><span>الاسم<small>يظهر بالطول بين الساعة وكارت مواعيدي، وفي الترحيب. سيبه فاضي لو مش عايزه</small></span><input type="text" id="oname" maxlength="16" placeholder="عمر عيد" style="max-width:150px"></div>
+ <p class="note" id="ocnt">الحد الأقصى 16 حرف عشان التصميم ما يبوظش</p>
+</div>
+
+<div class="sec"><h2><i>🖼️</i>الصور</h2>
+ <label class="up">＋ أضف صور من الموبايل<input type="file" id="files" accept="image/*" multiple></label>
+ <div class="bar" id="bar"><i></i></div>
+ <p class="note" id="pinfo"></p>
+ <div class="pg" id="pg"></div>
+</div>
+
+<div class="sec"><h2><i>📍</i>المدينة</h2>
+ <div class="row"><span>المدينة الأساسية<small>للصلاة والأذان والطقس</small></span><select id="c1"></select></div>
+ <div class="row"><span>المدينة التانية<small>للوقت والطقس بس</small></span><select id="c2"></select></div>
+</div>
+
+<div class="sec"><h2><i>🎨</i>الثيم</h2>
+ <div class="th" id="th"></div>
+ <div class="row" style="margin-top:8px"><span>يغيّر الثيم لوحده</span><div class="seg" id="auto"><span data-v="off">لا</span><span data-v="day">كل يوم</span><span data-v="hour">كل ساعة</span></div></div>
+ <p class="note">ولسه تقدر تغيّر الثيم من الفريم نفسه بالضغطة المطوّلة على الشاشة.</p>
+</div>
+
+<div class="sec"><h2><i>🌙</i>وضع الليل</h2>
+ <div class="row"><span>تقليل الإضاءة وإيقاف الصور</span><div class="tg" id="non"></div></div>
+ <div class="row"><span>من</span><input type="time" id="nfrom"></div>
+ <div class="row"><span>إلى</span><input type="time" id="nto"></div>
+</div>
+
+<div class="sec"><h2><i>🕌</i>الأذان والأذكار</h2>
+ <div class="row"><span>صوت الأذان</span><div class="tg" id="aon"></div></div>
+ <div class="row"><span>الأذان في وضع الليل</span><div class="tg" id="anight"></div></div>
+ <div class="row"><span>صوت الفجر</span><div class="seg" id="fajr"><span data-v="0.3">واطي</span><span data-v="0.6">متوسط</span><span data-v="1">عالي</span></div></div>
+ <div class="row"><span>الذكر يتغير كل</span><select id="dmin"><option value="2">دقيقتين</option><option value="5">5 دقايق</option><option value="10">10 دقايق</option></select></div>
+</div>
+
+<div class="sec"><h2><i>🎂</i>أعياد الميلاد</h2>
+ <div id="bds"></div>
+ <div class="add"><input type="text" id="bn" placeholder="الاسم"><input type="date" id="bdt"><button class="btn2" id="badd">إضافة</button></div>
+ <p class="note">بيظهر على الفريم قبلها بيومين، ويوم الميلاد تهنئة كبيرة. ولو التقويم مربوط، المواعيد اللي اسمها "عيد ميلاد ..." بتظهر كمان.</p>
+</div>
+
+<div class="sec"><h2><i>📈</i>الأسواق</h2>
+ <div class="row"><span>الذهب والنفط والعملة</span><div class="tg" id="mt"></div></div>
+ <div class="row"><span>شريط الأسهم</span><div class="tg" id="mk"></div></div>
+</div>
+
+<div class="sec"><h2><i>⚽</i>الكورة</h2>
+ <div class="row" style="display:block"><span style="display:block;margin-bottom:8px;font-weight:800">ناديك المفضل<small>بيحدد الثيم والماتشات والجمل (ماتش النادي النهارده...)</small></span>
+ <div id="clcur" style="font-weight:800;margin-bottom:8px"></div>
+ <input id="cs" placeholder="ابحث عن ناديك..." style="width:100%;box-sizing:border-box;margin-bottom:8px">
+ <div id="cl"></div>
+ <button class="btn2" id="clast" style="margin-top:6px;display:none"></button></div>
+ <div class="row" style="display:block"><span style="display:block;margin-bottom:6px;font-weight:800">أولويات "أهم ماتشات اليوم"<small>رتّبها بالأسهم وفعّل/عطّل بالمربع</small></span><div id="pl"></div><button class="btn2" id="prst" style="margin-top:6px">رجوع للترتيب الافتراضي</button></div>
+ <div class="row" style="display:block"><span style="display:block;margin-bottom:6px;font-weight:800">مفتاح API-Football<small>اختياري، للأندية المصرية بس (ماتشات الدوري المحلي). حد المجاني ١٠٠ طلب/يوم</small></span><input id="afk" type="password" autocomplete="off" placeholder="الصق المفتاح هنا" style="width:100%;box-sizing:border-box"><div id="afu" class="note" style="margin-top:6px"></div></div>
+ <div class="row"><span>إظهار النتيجة<small>حية وبعد الماتش</small></span><div class="tg" id="son"></div></div>
+ <div class="row"><span>أهم ماتشات اليوم<small>الدوريات الكبيرة والسعودي</small></span><div class="tg" id="ton"></div></div>
+ <div id="ml"></div>
+ <button class="btn2" id="addm" style="width:100%;margin-top:8px">+ إضافة ماتش لناديك يدويًا</button>
+ <p class="note">المصدر المجاني ساعات بيجيب الماتش الجاي بس، فلو عايز تضيف ماتشات قدام اكتبها هنا. ولو حطيت النتيجة بتظهر بدل اللي من النت.</p>
+</div>
+
+<div class="sec"><h2><i>👁️</i>حساس الحركة</h2>
+ <div class="row"><span>تشغيل حساس الحركة<small>الفريم يحس بوجودك قدامه</small></span><div class="tg" id="mon"></div></div>
+ <div class="row"><span>ينوّر بالليل لما تقف قدامه<small>خافت جدًا وبعدين يرجع خافت</small></span><div class="tg" id="mwake"></div></div>
+ <div class="row"><span>مدة الإضاءة بالليل</span><select id="msecs"><option value="60">دقيقة</option><option value="180">3 دقايق</option><option value="300">5 دقايق</option></select></div>
+ <div class="row"><span>يخفّت بالنهار لو مفيش حد<small>ويرجع ينوّر أول ما تقرّب</small></span><div class="tg" id="mdim"></div></div>
+ <div class="row"><span>يخفّت بعد</span><select id="mdmin"><option value="5">5 دقايق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></div>
+ <div class="row"><span>ترحيب لما تيجي<small>صباح الخير / مساء الخير</small></span><div class="tg" id="mgreet"></div></div>
+  <div class="row"><span>الأذان لو فيه حد قدام الفريم بس<small>آخر 10 دقايق</small></span><div class="tg" id="mad"></div></div>
+</div>
+
+<div class="sec"><h2><i>🎉</i>المناسبات والثيمات الموسمية</h2>
+ <div class="row"><span>تشغيل ثيمات المناسبات<small>الفريم يغيّر شكله لوحده في رمضان والأعياد والمناسبات، وبعدها يرجع لثيمك</small></span><div class="tg" id="oon"></div></div>
+ <div class="row"><span>تكبيرات العيد<small>بعد نص ساعة من كل أذان في أيام العيد، لو فيه حد قدام الفريم</small></span><div class="tg" id="otk"></div></div>
+ <div id="ol"></div>
+ <p class="note">المناسبات الإضافية (مصر والسعودية) مقفولة وتقدر تشغّلها من تحت</p>
+ <div id="ox"></div>
+ <div class="row"><span>ذكرى الزواج<small>يظهر قبلها بيوم وبعدها بيومين مع عدد السنين</small></span><input type="date" id="oan" style="max-width:160px"></div>
+ <div class="row"><span>معاينة ثيم لمدة دقيقة<small>اختار المناسبة وهيرجع لوحده</small></span><select id="opv"></select></div>
+ <div class="row"><span></span><button class="btn2" id="opb" type="button">عاين الآن</button></div>
+</div>
+<div class="sec"><h2><i>🔄</i>التحديث التلقائي</h2>
+ <div class="row"><span>تحديث الصفحة تلقائيًا<small>الفريم يفحص كل يوم الساعة 4 الفجر وينزّل النسخة الجديدة لو فيه، ويرجع للقديمة لو فشلت</small></span><div class="tg" id="aup"></div></div>
+ <div class="row"><span>آخر تحديث للصفحة<small id="updl">—</small></span><button class="btn2" id="updb" type="button">افحص دلوقتي</button></div>
+</div>
+
+<div class="sec"><h2><i>🔗</i>ربط Google <span style="font-size:12px;color:rgba(244,237,224,.5);font-weight:400">(اختياري)</span></h2>
+ <p class="note" style="margin:0 0 6px">بيعرض على الفريم مواعيد تقويمك، وعدد الإيميلات، وصور من مجلد في Drive.</p>
+ <div class="step"><b>1</b><span>افتح <a id="gcopy" href="#" target="_blank">نسخة السكربت</a> وسجّل بحسابك، ودوس "إنشاء نسخة"</span></div>
+ <div class="step"><b>2</b><span>دوس "نشر" ← "نشر جديد" ← النوع "تطبيق ويب" ← الوصول "أي شخص" ← وافق على الصلاحيات</span></div>
+ <div class="step"><b>3</b><span>انسخ رابط تطبيق الويب والصقه هنا:</span></div>
+ <input type="url" id="gas" placeholder="https://script.google.com/macros/s/…" style="width:100%;max-width:none;direction:ltr">
+</div>
+
+<button class="save" id="save">حفظ ✓</button>
+<div id="toast"></div>
+<style>.mrow{display:flex;gap:6px;margin-top:6px}.mrow input{flex:1;min-width:0;max-width:none!important}.mrow button{background:none;border:1px solid rgba(255,120,120,.5);color:#ff8a8a;border-radius:8px;padding:0 10px}.mbox{border:1px solid rgba(212,175,55,.25);border-radius:10px;padding:2px 8px 8px;margin-top:8px}
+#cs,#afk{background:#0f0d0a!important;color:#f4ede0!important;border:1px solid rgba(217,185,122,.3)!important;border-radius:10px!important;padding:9px 10px!important;font-size:15px!important}
+</style>
+<script>
+var CITIES=[
+ ['🇸🇦 السعودية',[['الرياض','Riyadh',24.7136,46.6753],['جدة','Jeddah',21.5433,39.1728],['مكة المكرمة','Mecca',21.3891,39.8579],['المدينة المنورة','Medina',24.5247,39.5692],['الدمام','Dammam',26.4207,50.0888],['الخبر','Khobar',26.2172,50.1971],['الجبيل','Jubail',27.0046,49.6460],['الأحساء','Hofuf',25.3800,49.5860],['الطائف','Taif',21.2703,40.4158],['بريدة','Buraidah',26.3260,43.9750],['حائل','Hail',27.5114,41.7208],['تبوك','Tabuk',28.3835,36.5662],['أبها','Abha',18.2164,42.5053],['جازان','Jizan',16.8892,42.5511],['نجران','Najran',17.4924,44.1277],['ينبع','Yanbu',24.0890,38.0637]],'Saudi Arabia','Asia/Riyadh',4],
+ ['🇪🇬 مصر',[['القاهرة','Cairo',30.0444,31.2357],['الجيزة','Giza',30.0131,31.2089],['الإسكندرية','Alexandria',31.2001,29.9187],['المنصورة','Mansoura',31.0409,31.3785],['طنطا','Tanta',30.7865,31.0004],['الزقازيق','Zagazig',30.5877,31.5020],['بنها','Banha',30.4660,31.1858],['دمياط','Damietta',31.4165,31.8133],['كفر الشيخ','Kafr El Sheikh',31.1107,30.9388],['بورسعيد','Port Said',31.2653,32.3019],['الإسماعيلية','Ismailia',30.5965,32.2715],['السويس','Suez',29.9668,32.5498],['الفيوم','Faiyum',29.3084,30.8428],['المنيا','Minya',28.0871,30.7618],['أسيوط','Asyut',27.1783,31.1859],['سوهاج','Sohag',26.5591,31.6957],['الأقصر','Luxor',25.6872,32.6396],['أسوان','Aswan',24.0889,32.8998],['الغردقة','Hurghada',27.2579,33.8116],['شرم الشيخ','Sharm El Sheikh',27.9158,34.3300]],'Egypt','Africa/Cairo',5],
+ ['🇦🇪 الإمارات',[['دبي','Dubai',25.2048,55.2708],['أبوظبي','Abu Dhabi',24.4539,54.3773],['الشارقة','Sharjah',25.3463,55.4209]],'United Arab Emirates','Asia/Dubai',16],
+ ['🇰🇼 الكويت',[['الكويت','Kuwait City',29.3759,47.9774]],'Kuwait','Asia/Kuwait',9],
+ ['🇶🇦 قطر',[['الدوحة','Doha',25.2854,51.5310]],'Qatar','Asia/Qatar',10],
+ ['🇧🇭 البحرين',[['المنامة','Manama',26.2285,50.5860]],'Bahrain','Asia/Bahrain',8],
+ ['🇴🇲 عُمان',[['مسقط','Muscat',23.5880,58.3829]],'Oman','Asia/Muscat',8],
+ ['🇯🇴 الأردن',[['عمّان','Amman',31.9454,35.9284]],'Jordan','Asia/Amman',3]];
+var THEMES=[['gold','ذهبي','linear-gradient(135deg,#0a0806,#3a2c14)'],['red','أحمر الأهلي','linear-gradient(135deg,#a3101d,#2a0409)'],['zam','الزمالك','linear-gradient(#c8102e 8%,#fff 8%,#fff 92%,#c8102e 92%)'],['club','لون ناديك','linear-gradient(135deg,#0b3a82,#000)'],['classic','كلاسيك','linear-gradient(135deg,#f7f0e1,#dccba6)'],['neon','نيون','linear-gradient(135deg,#0a0a16 40%,#ff2bd6)'],['pop','بوب آرت','linear-gradient(135deg,#ffd400,#ff2e2e)'],['minimal','هادئ','#f3f0ea'],['glass','زجاجي','linear-gradient(135deg,#7aa6d8,#c9a3d9)'],['islamic','إسلامي','linear-gradient(135deg,#0a2a22,#155a46)'],['sky','سماء','linear-gradient(#2f7fd6,#f08a4b)'],['wood','خشب','linear-gradient(90deg,#4a2b18,#6b4024)'],['marble','رخام','linear-gradient(135deg,#fff,#d8d6d0)'],['news','جريدة','#f1ece0'],['sea','بحر','linear-gradient(#5fb9d6,#0a4560)'],['dunes','صحراء','linear-gradient(#f7e2bd,#c07f42)'],['cork','فلّين','#b98a5a'],['flip','قلّابة','#161616'],['calli','خط عربي','linear-gradient(#f4ead3,#cfb488)'],['aurora','شفق','radial-gradient(circle at 30% 30%,#2fdca0,#040816 70%)']];
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var C={},$=function(i){return document.getElementById(i)};
+function toast(t,err){var e=$('toast');e.textContent=t;e.className=err?'on err':'on';clearTimeout(e._t);e._t=setTimeout(function(){e.className=''},2600)}
+function cityObj(v){if(!v)return null;var p=v.split('|'),g=CITIES[+p[0]],c=g[1][+p[1]];return {name:c[0],en:c[1],country:g[2],lat:c[2],lon:c[3],tz:g[3],method:g[4]}}
+function fillCities(sel,none){var h=none?'<option value="">بدون</option>':'';CITIES.forEach(function(g,gi){h+='<optgroup label="'+g[0]+'">';g[1].forEach(function(c,ci){h+='<option value="'+gi+'|'+ci+'">'+c[0]+'</option>'});h+='</optgroup>'});sel.innerHTML=h}
+function citySel(sel,o){if(!o){sel.value='';return}CITIES.forEach(function(g,gi){g[1].forEach(function(c,ci){if(c[1]===o.en)sel.value=gi+'|'+ci})})}
+function tg(id,v){var e=$(id);if(v!==undefined)e.classList.toggle('on',!!v);return e.classList.contains('on')}
+function seg(id,v){var e=$(id),r=null;[].forEach.call(e.children,function(s){if(v!==undefined)s.classList.toggle('on',String(s.dataset.v)===String(v));if(s.classList.contains('on'))r=s.dataset.v});return r}
+document.querySelectorAll('.tg').forEach(function(e){e.onclick=function(){e.classList.toggle('on')}});
+document.querySelectorAll('.seg span').forEach(function(s){s.onclick=function(){[].forEach.call(s.parentNode.children,function(x){x.classList.remove('on')});s.classList.add('on')}});
+var pickedTheme=null,MM=[];
+function upCnt(){var n=$('oname').value.length;$('ocnt').textContent='الحد الأقصى 16 حرف عشان التصميم ما يبوظش ('+n+'/16)'}
+$('oname').oninput=upCnt;
+function drawM(){var h='';MM.forEach(function(m,i){var d=new Date(m.ts),v=isNaN(d)?'':new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+ h+='<div class="mbox"><div class="mrow"><input type="datetime-local" data-i="'+i+'" class="mt" value="'+v+'"><input type="text" class="mo" data-i="'+i+'" placeholder="الفريق المنافس" value="'+esc(m.opp)+'"><button data-d="'+i+'">✕</button></div><div class="mrow"><input type="number" min="0" max="30" class="ma" data-i="'+i+'" placeholder="أهداف الأهلي" value="'+((m.ah===undefined||m.ah===null)?'':m.ah)+'"><input type="number" min="0" max="30" class="mp" data-i="'+i+'" placeholder="أهداف المنافس" value="'+((m.op===undefined||m.op===null)?'':m.op)+'"></div></div>'});$('ml').innerHTML=h;
+ [].forEach.call(document.querySelectorAll('.mt'),function(e){e.onchange=function(){MM[+e.dataset.i].ts=new Date(e.value).getTime()}});
+ [].forEach.call(document.querySelectorAll('.mo'),function(e){e.oninput=function(){MM[+e.dataset.i].opp=e.value}});
+ [].forEach.call(document.querySelectorAll('.ma'),function(e){e.oninput=function(){MM[+e.dataset.i].ah=e.value===''?undefined:+e.value}});
+ [].forEach.call(document.querySelectorAll('.mp'),function(e){e.oninput=function(){MM[+e.dataset.i].op=e.value===''?undefined:+e.value}});
+ [].forEach.call(document.querySelectorAll('#ml button[data-d]'),function(e){e.onclick=function(){MM.splice(+e.dataset.d,1);drawM()}})}
+$('addm').onclick=function(){MM.push({ts:Date.now()+864e5,opp:''});drawM()};
+function drawThemes(cur){$('th').innerHTML=THEMES.map(function(t){return '<div data-t="'+t[0]+'" class="'+(t[0]===cur?'sel':'')+'" style="background:'+t[2]+'"><b>'+t[1]+'</b></div>'}).join('');
+ [].forEach.call($('th').children,function(d){d.onclick=function(){pickedTheme=d.dataset.t;drawThemes(pickedTheme);if(seg('auto')!=='off'){seg('auto','off');toast('قفلت التبديل التلقائي عشان الثيم اللي اخترته يفضل')}}})}
+function drawBd(){var b=C.birthdays||[];$('bds').innerHTML=b.map(function(x,i){return '<div class="bd"><div class="av">'+(x.n||'؟').charAt(0)+'</div><div class="nm">'+esc(x.n)+'<small>'+x.d+' '+MONTHS[x.m-1]+'</small></div><span class="x" data-i="'+i+'">حذف</span></div>'}).join('');
+ [].forEach.call(document.querySelectorAll('#bds .x'),function(x){x.onclick=function(){C.birthdays.splice(+x.dataset.i,1);drawBd()}})}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function updInfo(){fetch('/api/upd-state.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/"m":(\d+)/.exec(t);var e=$('updl');if(!m||!+m[1]){e.textContent='—';return}var d=new Date(+m[1]);e.textContent=d.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})+' — '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}).catch(function(){})}
+$('updb').onclick=function(){var b=$('updb');b.disabled=true;fetch('/api/update-now',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;toast('الفريم بيفحص دلوقتي — لو فيه تحديث هيتبدّل خلال دقيقتين');setTimeout(updInfo,15000)}).catch(function(){toast('مانجحش',1)}).then(function(){setTimeout(function(){b.disabled=false},4000)})};
+$('badd').onclick=function(){var n=$('bn').value.trim(),d=$('bdt').value;if(!n||!d){toast('اكتب الاسم واختار التاريخ',1);return}var p=d.split('-');C.birthdays=C.birthdays||[];C.birthdays.push({n:n,m:+p[1],d:+p[2]});$('bn').value='';$('bdt').value='';drawBd();toast('اتضاف — متنساش تدوس حفظ')};
+function drawPhotos(list,total){$('pinfo').textContent='على الفريم '+total+' صورة'+(list.length?' — منهم '+list.length+' اتضافوا من هنا (تقدر تمسحهم)':'')+'. الصور اللي بتتبعت من تطبيق Frameo بتظهر لوحدها.';
+ $('pg').innerHTML=list.slice(0,60).map(function(n){return '<div><img loading="lazy" src="/photo/'+encodeURIComponent(n)+'"><b data-n="'+esc(n)+'">✕</b></div>'}).join('');
+ [].forEach.call(document.querySelectorAll('#pg b'),function(b){b.onclick=function(){if(!confirm('تمسح الصورة دي من الفريم؟'))return;fetch('/api/delete?name='+encodeURIComponent(b.dataset.n),{method:'POST'}).then(function(){toast('اتمسحت');load(true)})}})}
+var CLUBS=[['ahly','الأهلي','مصر'],['zamalek','الزمالك','مصر'],['pyramids','بيراميدز','مصر'],['ismaily','الإسماعيلي','مصر'],['masry','المصري','مصر'],['hilal','الهلال','السعودية'],['nassr','النصر','السعودية'],['ittihad','الاتحاد','السعودية'],['ahlisa','الأهلي السعودي','السعودية'],['shabab','الشباب','السعودية']];
+var DEFP=[['caf.champions','دوري أبطال أفريقيا',1],['caf.confed','الكونفدرالية',1],['uefa.champions','دوري أبطال أوروبا',1],['eng.1','الدوري الإنجليزي',1],['esp.1','الدوري الإسباني',1],['ita.1','الدوري الإيطالي',1],['ger.1','الدوري الألماني',1],['fra.1','الدوري الفرنسي',1],['uefa.europa','الدوري الأوروبي',1],['ksa.1','الدوري السعودي',1],['egy.1','الدوري المصري (مقفول — مفيش مصدر مجاني)',0]];
+var curClub='none',P=[];
+function clubName(k){for(var i=0;i<CLUBS.length;i++)if(CLUBS[i][0]===k)return CLUBS[i][1];return null}
+function drawClubs(){var q=($('cs').value||'').trim(),h='',last=null;
+ var opts=[['none','بدون نادي','']].concat(CLUBS);
+ opts.forEach(function(c){if(q&&c[1].indexOf(q)<0)return;if(c[2]!==last){if(c[2])h+='<div style="margin:8px 0 4px;opacity:.7;font-size:13px">'+c[2]+'</div>';last=c[2];}
+  h+='<button class="btn2" data-k="'+c[0]+'" style="margin:2px 3px 2px 0;'+(c[0]===curClub?'outline:2px solid #d4af37;font-weight:800':'')+'">'+c[1]+'</button>';});
+ $('cl').innerHTML=h;$('clcur').textContent='النادي الحالي: '+(curClub==='none'?'بدون':(clubName(curClub)||curClub));
+ var b=$('cl').querySelectorAll('button');for(var i=0;i<b.length;i++)b[i].onclick=function(){var k=this.getAttribute('data-k');if(curClub!=='none')try{localStorage.setItem('lastClub',curClub)}catch(e){}curClub=k;drawClubs();};
+ var lc='';try{lc=localStorage.getItem('lastClub')||''}catch(e){}var lb=$('clast');if(lc&&lc!==curClub&&clubName(lc)){lb.style.display='';lb.textContent='آخر اختيار: '+clubName(lc);lb.onclick=function(){curClub=lc;drawClubs();}}else lb.style.display='none';}
+$('cs').oninput=drawClubs;
+function normP(x){var out=[],seen={};(x||[]).forEach(function(o){if(o&&!seen[o.s]){for(var i=0;i<DEFP.length;i++)if(DEFP[i][0]===o.s){seen[o.s]=1;out.push({s:o.s,on:o.on!==false});}}});DEFP.forEach(function(d){if(!seen[d[0]])out.push({s:d[0],on:!!d[2]});});return out;}
+function pname(s){for(var i=0;i<DEFP.length;i++)if(DEFP[i][0]===s)return DEFP[i][1];return s}
+function drawPrio(){var h='';P.forEach(function(o,i){h+='<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)"><input type="checkbox" data-i="'+i+'"'+(o.on?' checked':'')+'><span style="flex:1">'+(i+1)+'. '+pname(o.s)+'</span><button class="btn2" data-u="'+i+'">▲</button><button class="btn2" data-d="'+i+'">▼</button></div>';});$('pl').innerHTML=h;
+ var q=$('pl');[].forEach.call(q.querySelectorAll('input'),function(e){e.onchange=function(){P[+e.getAttribute('data-i')].on=e.checked;}});
+ [].forEach.call(q.querySelectorAll('[data-u]'),function(e){e.onclick=function(){var i=+e.getAttribute('data-u');if(i>0){var t=P[i];P[i]=P[i-1];P[i-1]=t;drawPrio();}}});
+ [].forEach.call(q.querySelectorAll('[data-d]'),function(e){e.onclick=function(){var i=+e.getAttribute('data-d');if(i<P.length-1){var t=P[i];P[i]=P[i+1];P[i+1]=t;drawPrio();}}});}
+$('prst').onclick=function(){P=normP([]);drawPrio();};
+function afUsage(u){var d=new Date().toISOString().slice(0,10).replace(/-/g,''),n=(u&&u.d===d)?u.n:0;$('afu').textContent='استخدمت '+n+' من ١٠٠ طلب النهارده (بيتصفّر الساعة ٣ الفجر بتوقيت الرياض)';}
+function load(photosOnly){fetch('/api/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
+  $('conn').textContent='متصل بالفريم';$('conn').className='st';drawPhotos(s.photos||[],s.total||0);if(photosOnly)return;
+  C=s.config||{};$('name').value=C.name||'';
+  citySel($('c1'),C.city1||{en:'Jubail'});citySel($('c2'),C.city2===null?null:(C.city2||{en:'Cairo'}));
+  drawThemes(C.theme||'');seg('auto',C.autoTheme||'off');
+  var n=C.night||{on:true,from:'19:00',to:'09:00'};tg('non',n.on!==false);$('nfrom').value=n.from||'19:00';$('nto').value=n.to||'09:00';
+  var a=C.adhan||{};tg('aon',a.on!==false);tg('anight',!!a.night);seg('fajr',a.fajr||0.6);$('dmin').value=String(C.dhikrMin||5);
+  drawBd();var m=C.markets||{};tg('mt',m.tiles!==false);tg('mk',m.ticker!==false);$('gas').value=C.gasUrl||'';
+  $('oname').value=String(C.ownerName||'').slice(0,16);upCnt();
+  var mo=C.motion||{};tg('mon',mo.on!==false);tg('mwake',mo.nightWake!==false);$('msecs').value=String(mo.nightSecs||180);tg('mdim',mo.dayDim!==false);$('mdmin').value=String(mo.dayDimMins||15);tg('mgreet',mo.greet!==false);tg('mad',mo.adhanPresent!==false);
+  tg('aup',C.autoUpdate!==false);updInfo();drawOcc(C.occ);curClub=C.club||(C.ahly===false?'none':'ahly');drawClubs();P=normP(C.prio);drawPrio();$('afk').value=C.afKey||'';afUsage(s.afUse);tg('son',C.ahlyScore!==false);tg('ton',C.topMatches!==false);MM=(C.ahlyMatches||[]).map(function(m){return{ts:m.ts,opp:m.opp,ah:m.ah,op:m.op}});drawM();
+ }).catch(function(){$('conn').textContent='مش قادر أوصل للفريم — اتأكد إنك على نفس الواي فاي';$('conn').className='st bad'})}
+$('save').onclick=function(){var b=$('save');b.disabled=true;
+ C.name=$('name').value.trim();C.city1=cityObj($('c1').value);C.city2=cityObj($('c2').value);
+ if(pickedTheme)C.theme=pickedTheme;C.autoTheme=seg('auto')||'off';
+ C.night={on:tg('non'),from:$('nfrom').value||'19:00',to:$('nto').value||'09:00'};
+ C.adhan={on:tg('aon'),night:tg('anight'),fajr:+(seg('fajr')||0.6)};C.dhikrMin=+$('dmin').value||5;
+ C.markets={tiles:tg('mt'),ticker:tg('mk')};var g=$('gas').value.trim();if(g&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(g)){toast('رابط Google مش صحيح',1);b.disabled=false;return}C.gasUrl=g;
+ C.ownerName=$('oname').value.replace(/\s+/g,' ').trim().slice(0,16);
+ C.motion={on:tg('mon'),nightWake:tg('mwake'),nightSecs:+$('msecs').value||180,dayDim:tg('mdim'),dayDimMins:+$('mdmin').value||15,greet:tg('mgreet'),adhanPresent:tg('mad'),adhanWindowMins:10,greetGapMins:30};
+ C.autoUpdate=tg('aup');C.occ=readOcc(); C.club=curClub;C.ahly=curClub!=='none';C.prio=P;C.afKey=$('afk').value.trim();C.ahlyScore=tg('son');C.topMatches=tg('ton');C.ahlyMatches=MM.filter(function(m){return m.ts&&m.opp&&!isNaN(m.ts)});
+ fetch('/api/config',{method:'POST',body:JSON.stringify(C)}).then(function(r){if(!r.ok)throw 0;toast('اتحفظ ✓ الفريم هيتحدّث خلال ثواني');pickedTheme=null}).catch(function(){toast('الحفظ مانجحش — جرّب تاني',1)}).then(function(){b.disabled=false})};
+function resize(file){return new Promise(function(ok,no){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var M=1600,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no()},'image/jpeg',0.86)};img.onerror=function(){URL.revokeObjectURL(u);no()};img.src=u})}
+$('files').onchange=function(){var fs=[].slice.call(this.files),done=0,bar=$('bar');if(!fs.length)return;bar.style.display='block';
+ var next=function(){if(!fs.length){bar.style.display='none';bar.firstChild.style.width='0';toast('اترفع '+done+' صورة ✓');load(true);$('files').value='';return}
+  var f=fs.shift();resize(f).then(function(b){return fetch('/api/upload?name=photo.jpg',{method:'POST',body:b})}).then(function(r){if(r.ok)done++}).catch(function(){}).then(function(){bar.firstChild.style.width=Math.round(100*(done+0.0001)/(done+fs.length+0.0001))+'%';next()})};next()};
+
+var OCL=[['ramadan','رمضان (الشهر كله)'],['last10','العشر الأواخر'],['fitr','عيد الفطر'],['hijja','العشر من ذي الحجة ويوم عرفة'],['adha','عيد الأضحى'],['hnew','رأس السنة الهجرية'],['found','يوم التأسيس السعودي'],['natl','اليوم الوطني السعودي'],['flag','يوم العلم السعودي'],['nyear','رأس السنة الميلادية'],['oct6','نصر أكتوبر'],['sinai','تحرير سيناء'],['sham','شم النسيم'],['mother','عيد الأم'],['fri','الجمعة']],
+ OCX=[['police','عيد الشرطة ٢٥ يناير'],['jun30','٣٠ يونيو'],['jul23','ثورة ٢٣ يوليو'],['coptic','عيد الميلاد المجيد'],['mawlid','المولد النبوي'],['arabic','يوم اللغة العربية']];
+function drawOcc(o){o=o||{};var off=o.off||[],ex=o.extra||[];
+ $('ol').innerHTML=OCL.map(function(x){return '<div class="row"><span>'+x[1]+'</span><div class="tg'+(off.indexOf(x[0])<0?' on':'')+'" data-o="'+x[0]+'"></div></div>'}).join('');
+ $('ox').innerHTML=OCX.map(function(x){return '<div class="row"><span>'+x[1]+'</span><div class="tg'+(ex.indexOf(x[0])>=0?' on':'')+'" data-x="'+x[0]+'"></div></div>'}).join('');
+ [].forEach.call(document.querySelectorAll('#ol .tg,#ox .tg'),function(e){e.onclick=function(){e.classList.toggle('on')}});
+ tg('oon',o.on!==false);tg('otk',o.takbeer!==false);
+ var a=o.anniv;$('oan').value=a&&a.m?((a.y||2000)+'-'+('0'+a.m).slice(-2)+'-'+('0'+a.d).slice(-2)):'';
+ $('opv').innerHTML=OCL.concat(OCX,[['anniv','ذكرى الزواج']]).map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')}
+function readOcc(){var o={on:tg('oon'),takbeer:tg('otk'),off:[],extra:[]};
+ [].forEach.call(document.querySelectorAll('#ol .tg'),function(e){if(!e.classList.contains('on'))o.off.push(e.dataset.o)});
+ [].forEach.call(document.querySelectorAll('#ox .tg'),function(e){if(e.classList.contains('on'))o.extra.push(e.dataset.x)});
+ var v=$('oan').value;if(v){var p=v.split('-');o.anniv={y:+p[0],m:+p[1],d:+p[2]}}return o}
+$('opb').onclick=function(){var o=readOcc();o.force=$('opv').value;o.forceUntil=Date.now()+60000;var c=JSON.parse(JSON.stringify(C));c.occ=o;
+ fetch('/api/config',{method:'POST',body:JSON.stringify(c)}).then(function(r){if(!r.ok)throw 0;toast('المعاينة شغالة دقيقة ✓')}).catch(function(){toast('مانجحش',1)})};
+fillCities($('c1'));fillCities($('c2'),true);drawThemes('');load();
+$('gcopy').href='https://script.google.com/';
+</script></body></html>
