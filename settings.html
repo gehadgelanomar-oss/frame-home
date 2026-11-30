@@ -127,6 +127,9 @@ a{color:#d9b97a}
  <div id="ol"></div>
  <p class="note">المناسبات الإضافية (مصر والسعودية) مقفولة وتقدر تشغّلها من تحت</p>
  <div id="ox"></div>
+ <div class="row"><span>مناسبات خاصة<small>مولود جديد، فرح، أو عد تنازلي لأي يوم. يظهر قبلها بيوم (العد التنازلي ٧ أيام) وبعدها بيومين</small></span></div>
+ <div id="ocu"></div>
+ <div class="row"><span>ختمة رمضان<small>اكتب رقم الجزء اللي وصلتله (١ إلى ٣٠) ويظهر في رمضان، وسيبه فاضي لو مش عايزه</small></span><input type="number" id="kjz" min="0" max="30" style="max-width:90px"></div>
  <div class="row"><span>ذكرى الزواج<small>يظهر قبلها بيوم وبعدها بيومين مع عدد السنين</small></span><input type="date" id="oan" style="max-width:160px"></div>
  <div class="row"><span>معاينة ثيم لمدة دقيقة<small>اختار المناسبة وهيرجع لوحده</small></span><select id="opv"></select></div>
  <div class="row"><span></span><button class="btn2" id="opb" type="button">عاين الآن</button></div>
@@ -246,7 +249,7 @@ $('save').onclick=function(){var b=$('save');b.disabled=true;
  C.markets={tiles:tg('mt'),ticker:tg('mk')};var g=$('gas').value.trim();if(g&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(g)){toast('رابط Google مش صحيح',1);b.disabled=false;return}C.gasUrl=g;
  C.ownerName=$('oname').value.replace(/\s+/g,' ').trim().slice(0,16);
  C.motion={on:tg('mon'),nightWake:tg('mwake'),nightSecs:+$('msecs').value||180,dayDim:tg('mdim'),dayDimMins:+$('mdmin').value||15,greet:tg('mgreet'),adhanPresent:tg('mad'),adhanWindowMins:10,greetGapMins:30};
- C.autoUpdate=tg('aup');C.occ=readOcc(); C.club=curClub;C.ahly=curClub!=='none';C.prio=P;C.afKey=$('afk').value.trim();C.ahlyScore=tg('son');C.topMatches=tg('ton');C.ahlyMatches=MM.filter(function(m){return m.ts&&m.opp&&!isNaN(m.ts)});
+ C.autoUpdate=tg('aup');C.occ=readOcc();var kj=+$('kjz').value;C.khatma=(kj>=1&&kj<=30)?{juz:kj}:null; C.club=curClub;C.ahly=curClub!=='none';C.prio=P;C.afKey=$('afk').value.trim();C.ahlyScore=tg('son');C.topMatches=tg('ton');C.ahlyMatches=MM.filter(function(m){return m.ts&&m.opp&&!isNaN(m.ts)});
  fetch('/api/config',{method:'POST',body:JSON.stringify(C)}).then(function(r){if(!r.ok)throw 0;toast('اتحفظ ✓ الفريم هيتحدّث خلال ثواني');pickedTheme=null}).catch(function(){toast('الحفظ مانجحش — جرّب تاني',1)}).then(function(){b.disabled=false})};
 function resize(file){return new Promise(function(ok,no){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var M=1600,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no()},'image/jpeg',0.86)};img.onerror=function(){URL.revokeObjectURL(u);no()};img.src=u})}
 $('files').onchange=function(){var fs=[].slice.call(this.files),done=0,bar=$('bar');if(!fs.length)return;bar.style.display='block';
@@ -260,12 +263,13 @@ function drawOcc(o){o=o||{};var off=o.off||[],ex=o.extra||[];
  $('ox').innerHTML=OCX.map(function(x){return '<div class="row"><span>'+x[1]+'</span><div class="tg'+(ex.indexOf(x[0])>=0?' on':'')+'" data-x="'+x[0]+'"></div></div>'}).join('');
  [].forEach.call(document.querySelectorAll('#ol .tg,#ox .tg'),function(e){e.onclick=function(){e.classList.toggle('on')}});
  tg('oon',o.on!==false);tg('otk',o.takbeer!==false);
- var a=o.anniv;$('oan').value=a&&a.m?((a.y||2000)+'-'+('0'+a.m).slice(-2)+'-'+('0'+a.d).slice(-2)):'';
- $('opv').innerHTML=OCL.concat(OCX,[['anniv','ذكرى الزواج']]).map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')}
+ var cu=o.custom||[];$('ocu').innerHTML=[0,1,2].map(function(i){var c=cu[i]||{};return '<div class="row" style="gap:6px;flex-wrap:wrap"><select class="cut" data-i="'+i+'" style="max-width:110px"><option value="baby"'+(c.t==='baby'?' selected':'')+'>مولود</option><option value="wedding"'+(c.t==='wedding'?' selected':'')+'>فرح</option><option value="count"'+(c.t==='count'||!c.t?' selected':'')+'>عد تنازلي</option></select><input class="cun" data-i="'+i+'" placeholder="الاسم" maxlength="16" style="max-width:120px" value="'+String(c.n||'').replace(/[<>&"]/g,'')+'"><input type="date" class="cud" data-i="'+i+'" style="max-width:150px" value="'+(c.m?((c.y||2000)+'-'+('0'+c.m).slice(-2)+'-'+('0'+c.d).slice(-2)):'')+'"></div>'}).join('');$('kjz').value=(C.khatma&&C.khatma.juz)||'';
+var a=o.anniv;$('oan').value=a&&a.m?((a.y||2000)+'-'+('0'+a.m).slice(-2)+'-'+('0'+a.d).slice(-2)):'';
+ $('opv').innerHTML=OCL.concat(OCX,[['anniv','ذكرى الزواج'],['baby','مولود جديد'],['wedding','فرح'],['count','عد تنازلي']]).map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')}
 function readOcc(){var o={on:tg('oon'),takbeer:tg('otk'),off:[],extra:[]};
  [].forEach.call(document.querySelectorAll('#ol .tg'),function(e){if(!e.classList.contains('on'))o.off.push(e.dataset.o)});
  [].forEach.call(document.querySelectorAll('#ox .tg'),function(e){if(e.classList.contains('on'))o.extra.push(e.dataset.x)});
- var v=$('oan').value;if(v){var p=v.split('-');o.anniv={y:+p[0],m:+p[1],d:+p[2]}}return o}
+ var v=$('oan').value;if(v){var p=v.split('-');o.anniv={y:+p[0],m:+p[1],d:+p[2]}}var cus=[];[].forEach.call(document.querySelectorAll('.cud'),function(d){var i=d.dataset.i;if(!d.value)return;var p=d.value.split('-');cus.push({t:document.querySelector('.cut[data-i="'+i+'"]').value,n:document.querySelector('.cun[data-i="'+i+'"]').value.replace(/\s+/g,' ').trim().slice(0,16),y:+p[0],m:+p[1],d:+p[2]})});o.custom=cus;return o}
 $('opb').onclick=function(){var o=readOcc();o.force=$('opv').value;o.forceUntil=Date.now()+60000;var c=JSON.parse(JSON.stringify(C));c.occ=o;
  fetch('/api/config',{method:'POST',body:JSON.stringify(c)}).then(function(r){if(!r.ok)throw 0;toast('المعاينة شغالة دقيقة ✓')}).catch(function(){toast('مانجحش',1)})};
 fillCities($('c1'));fillCities($('c2'),true);drawThemes('');load();
