@@ -131,6 +131,14 @@ a{color:#d9b97a}
  <div class="row"><span>معاينة ثيم لمدة دقيقة<small>اختار المناسبة وهيرجع لوحده</small></span><select id="opv"></select></div>
  <div class="row"><span></span><button class="btn2" id="opb" type="button">عاين الآن</button></div>
 </div>
+<div class="sec"><h2><i>📊</i>حالة الفريم</h2>
+ <div class="row"><span>نسخة الصفحة</span><b id="stv">—</b></div>
+ <div class="row"><span>الفريم متصل</span><b id="stc">—</b></div>
+ <div class="row"><span>عدد الصور</span><b id="stp">—</b></div>
+ <div class="row"><span>حساس الحركة<small>بقاله كام من آخر حركة</small></span><b id="stm">—</b></div>
+ <div class="row"><span>API-Football النهارده<small>الحد 92 طلب في اليوم</small></span><b id="sta">—</b></div>
+ <div class="row"><span>عنوان الفريم</span><b id="sti">—</b></div>
+</div>
 <div class="sec"><h2><i>🔄</i>التحديث التلقائي</h2>
  <div class="row"><span>تحديث الصفحة تلقائيًا<small>الفريم يفحص كل يوم الساعة 4 الفجر وينزّل النسخة الجديدة لو فيه، ويرجع للقديمة لو فشلت</small></span><div class="tg" id="aup"></div></div>
  <div class="row"><span>آخر تحديث للصفحة<small id="updl">—</small></span><button class="btn2" id="updb" type="button">افحص دلوقتي</button></div>
@@ -187,12 +195,18 @@ function drawBd(){var b=C.birthdays||[];$('bds').innerHTML=b.map(function(x,i){r
  [].forEach.call(document.querySelectorAll('#bds .x'),function(x){x.onclick=function(){C.birthdays.splice(+x.dataset.i,1);drawBd()}})}
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function updInfo(){fetch('/api/upd-state.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/"m":(\d+)/.exec(t);var e=$('updl');if(!m||!+m[1]){e.textContent='—';return}var d=new Date(+m[1]);e.textContent=d.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})+' — '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}).catch(function(){})}
+function statusInfo(first){var A='٠١٢٣٤٥٦٧٨٩',ar=function(n){return String(n).replace(/\d/g,function(c){return A.charAt(c)})};
+ fetch('/api/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){$('stc').textContent='شغّال ✓';$('stp').textContent=j.total!=null?ar(j.total):'—';$('sti').textContent=j.ip||'—';
+  var d=new Date(),k=''+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2),a=j.afUse;$('sta').textContent=(a&&a.d===k)?ar(a.n)+' / '+ar(92):ar(0)}).catch(function(){$('stc').textContent='مش بيرد ✗'});
+ fetch('/api/motion.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var h=/"has":(true|false)/.exec(t),i=/"idle":(\d+)/.exec(t);if(!h||h[1]!=='true'){$('stm').textContent='مش موجود';return}var s=i?+i[1]:0;$('stm').textContent=s<90?'من '+ar(s)+' ثانية':s<5400?'من '+ar(Math.round(s/60))+' دقيقة':'من '+ar(Math.round(s/3600))+' ساعة'}).catch(function(){$('stm').textContent='—'});
+ if(first)fetch('/index.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/FRAME_VER\s*=\s*(\d+)/.exec(t);$('stv').textContent=m?ar(m[1]):'—'}).catch(function(){});}
+statusInfo(true);setInterval(statusInfo,30000);
 $('updb').onclick=function(){var b=$('updb');b.disabled=true;fetch('/api/update-now',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;toast('الفريم بيفحص دلوقتي — لو فيه تحديث هيتبدّل خلال دقيقتين');setTimeout(updInfo,15000)}).catch(function(){toast('مانجحش',1)}).then(function(){setTimeout(function(){b.disabled=false},4000)})};
 $('badd').onclick=function(){var n=$('bn').value.trim(),d=$('bdt').value;if(!n||!d){toast('اكتب الاسم واختار التاريخ',1);return}var p=d.split('-');C.birthdays=C.birthdays||[];C.birthdays.push({n:n,m:+p[1],d:+p[2]});$('bn').value='';$('bdt').value='';drawBd();toast('اتضاف — متنساش تدوس حفظ')};
 function drawPhotos(list,total){$('pinfo').textContent='على الفريم '+total+' صورة'+(list.length?' — منهم '+list.length+' اتضافوا من هنا (تقدر تمسحهم)':'')+'. الصور اللي بتتبعت من تطبيق Frameo بتظهر لوحدها.';
  $('pg').innerHTML=list.slice(0,60).map(function(n){return '<div><img loading="lazy" src="/photo/'+encodeURIComponent(n)+'"><b data-n="'+esc(n)+'">✕</b></div>'}).join('');
  [].forEach.call(document.querySelectorAll('#pg b'),function(b){b.onclick=function(){if(!confirm('تمسح الصورة دي من الفريم؟'))return;fetch('/api/delete?name='+encodeURIComponent(b.dataset.n),{method:'POST'}).then(function(){toast('اتمسحت');load(true)})}})}
-var CLUBS=[['ahly','الأهلي','مصر'],['zamalek','الزمالك','مصر'],['pyramids','بيراميدز','مصر'],['ismaily','الإسماعيلي','مصر'],['masry','المصري','مصر'],['hilal','الهلال','السعودية'],['nassr','النصر','السعودية'],['ittihad','الاتحاد','السعودية'],['ahlisa','الأهلي السعودي','السعودية'],['shabab','الشباب','السعودية']];
+var CLUBS=[['ahly','الأهلي','مصر'],['zamalek','الزمالك','مصر'],['pyramids','بيراميدز','مصر'],['ismaily','الإسماعيلي','مصر'],['masry','المصري','مصر'],['hilal','الهلال','السعودية'],['nassr','النصر','السعودية'],['ittihad','الاتحاد','السعودية'],['ahlisa','الأهلي السعودي','السعودية'],['shabab','الشباب','السعودية'],['wydad','الوداد','المغرب العربي'],['raja','الرجاء','المغرب العربي'],['far','الجيش الملكي','المغرب العربي'],['esperance','الترجي','المغرب العربي'],['africain','النادي الأفريقي','المغرب العربي'],['sfaxien','الصفاقسي','المغرب العربي'],['kabylie','شبيبة القبائل','المغرب العربي'],['mca','مولودية الجزائر','المغرب العربي'],['ain','العين','الخليج'],['shababahli','شباب الأهلي','الخليج'],['sadd','السد','الخليج'],['liverpool','ليفربول','إنجلترا'],['mancity','مانشستر سيتي','إنجلترا'],['manutd','مانشستر يونايتد','إنجلترا'],['arsenal','أرسنال','إنجلترا'],['chelsea','تشيلسي','إنجلترا'],['spurs','توتنهام','إنجلترا'],['madrid','ريال مدريد','إسبانيا'],['barca','برشلونة','إسبانيا'],['atletico','أتلتيكو مدريد','إسبانيا'],['juve','يوفنتوس','إيطاليا'],['inter','إنتر','إيطاليا'],['milan','ميلان','إيطاليا'],['napoli','نابولي','إيطاليا'],['bayern','بايرن ميونخ','ألمانيا وفرنسا'],['dortmund','دورتموند','ألمانيا وفرنسا'],['psg','باريس سان جيرمان','ألمانيا وفرنسا'],['marseille','مارسيليا','ألمانيا وفرنسا'],['ajax','أياكس','أوروبا التانية'],['benfica','بنفيكا','أوروبا التانية'],['porto','بورتو','أوروبا التانية']];
 var DEFP=[['caf.champions','دوري أبطال أفريقيا',1],['caf.confed','الكونفدرالية',1],['uefa.champions','دوري أبطال أوروبا',1],['eng.1','الدوري الإنجليزي',1],['esp.1','الدوري الإسباني',1],['ita.1','الدوري الإيطالي',1],['ger.1','الدوري الألماني',1],['fra.1','الدوري الفرنسي',1],['uefa.europa','الدوري الأوروبي',1],['ksa.1','الدوري السعودي',1],['egy.1','الدوري المصري (مقفول — مفيش مصدر مجاني)',0]];
 var curClub='none',P=[];
 function clubName(k){for(var i=0;i<CLUBS.length;i++)if(CLUBS[i][0]===k)return CLUBS[i][1];return null}
