@@ -3893,5 +3893,35 @@ setTimeout(load,25000);setInterval(load,60000);
 window.__upd={show:show,check:load,onMotion:onMotion};
 })();
 </script>
+<style id="v7st">#fst{position:fixed;top:5px;right:26px;height:22px;z-index:44;display:flex;flex-direction:row-reverse;align-items:center;gap:9px;pointer-events:none;direction:ltr}
+#fst i{display:none;width:20px;height:20px;opacity:.82}#fst i.on{display:block}#fst i#fwifi{display:block}
+#fst svg{width:20px;height:20px;display:block}#fst .a{fill:none;stroke:var(--acc,#d9b97a);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}#fst .d{fill:var(--acc,#d9b97a)}
+#fst .x{display:none;fill:none;stroke:#ff5a4d;stroke-width:2.5;stroke-linecap:round}
+#fst i.off .a{stroke:#ff5a4d}#fst i.off .d{fill:#ff5a4d}#fst i.off .x{display:block}#fst i.off{opacity:1}
+#fst i.warn .a{stroke:#f2c14e}#fst i.warn .d{fill:#f2c14e}#fst i.warn{opacity:1}</style>
+<div id="fst">
+<i id="fwifi" title="wifi"><svg viewBox="0 0 24 24"><path class="a" d="M2 9a15 15 0 0 1 20 0"/><path class="a" d="M5.5 12.8a10 10 0 0 1 13 0"/><path class="a" d="M9 16.4a5 5 0 0 1 6 0"/><circle class="d" cx="12" cy="20" r="1.6"/><path class="x" d="M3 3l18 18"/></svg></i>
+<i id="fstale" class="warn" title="stale"><svg viewBox="0 0 24 24"><path class="a" d="M12 3L2 21h20z"/><path class="a" d="M12 10v5"/><circle class="d" cx="12" cy="18" r="1.1"/></svg></i>
+<i id="fmute" class="off" title="adhan muted"><svg viewBox="0 0 24 24"><path class="a" d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path class="a" d="M10 21a2 2 0 0 0 4 0"/><path class="x" d="M3 3l18 18"/></svg></i>
+<i id="fnight" title="night"><svg viewBox="0 0 24 24"><path class="a" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></i>
+<i id="fupd" title="update"><svg viewBox="0 0 24 24"><path class="a" d="M12 4v11"/><path class="a" d="M7 11l5 5 5-5"/><path class="a" d="M5 20h14"/></svg></i>
+<i id="fmot" title="motion"><svg viewBox="0 0 24 24"><path class="a" d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle class="d" cx="12" cy="12" r="3"/></svg></i>
+</div>
+<script id="v7stjs">(function(){var D=document,$=function(i){return D.getElementById(i)},T0=Date.now(),LAST={},bad=0,F=/[?&]fst=1/.test(location.search);
+var og=window.get;if(typeof og==='function'){window.get=function(u,cb,t){return og(u,function(j){try{if(j){var h=/\/\/([^\/]+)/.exec(u)[1];LAST[h]=Date.now()}}catch(e){}if(cb)return cb.apply(this,arguments)},t)}}
+function tg(id,on){var e=$(id);if(e)e.className=(e.className.replace(/\bon\b/g,'').trim()+(on?' on':'')).trim()}
+function net(ok){if(ok){bad=0;$('fwifi').className=''}else{bad++;if(bad>=2)$('fwifi').className='off'}}
+function chk(){var done=false,t=setTimeout(function(){if(!done){done=true;net(false)}},6000);
+ try{fetch('https://www.gstatic.com/generate_204?t='+Date.now(),{mode:'no-cors',cache:'no-store'}).then(function(){if(!done){done=true;clearTimeout(t);net(true)}}).catch(function(){if(!done){done=true;clearTimeout(t);net(false)}})}catch(e){clearTimeout(t);net(navigator.onLine!==false)}}
+function stale(){var n=Date.now(),up=n-T0;if(up<15*60000)return false;var w=LAST['api.open-meteo.com'],p=LAST['api.aladhan.com'];return (!w||n-w>3*3600000)||(!p||n-p>9*3600000)}
+function upd(){try{var C=window.CFG||{},n=window.isNight&&isNight();
+ tg('fnight',!!n);
+ tg('fmute',C.adhan===false);
+ tg('fstale',stale());
+ var u=window.FRAMEUPD,sh=false;if(u&&u.ver){var k='fst_upd_'+u.ver,v=+localStorage.getItem(k)||0;if(!v){v=Date.now();localStorage.setItem(k,String(v))}sh=Date.now()-v<864e5}tg('fupd',sh);
+ var m=window.FRAMEMOTION;tg('fmot',!!(m&&m.has&&typeof m.idle==='number'&&m.idle<4));
+ if(F){['fstale','fmute','fnight','fupd','fmot'].forEach(function(i){tg(i,true)})}}catch(e){}}
+window.addEventListener('online',chk);window.addEventListener('offline',function(){net(false);net(false)});
+setTimeout(chk,3000);setInterval(chk,30000);setInterval(upd,2000);setTimeout(upd,1500);})();</script>
 </body>
 </html>
