@@ -147,6 +147,12 @@ a{color:#d9b97a}
  <div class="row"><span>آخر تحديث للصفحة<small id="updl">—</small></span><button class="btn2" id="updb" type="button">افحص دلوقتي</button></div>
 </div>
 
+<div class="sec"><h2><i>⚠️</i>ريست الفريم</h2>
+ <p class="note" style="margin:0 0 8px">بيمسح كل الصور وكل الإعدادات (الثيم، المدينة، المناسبات…) ويرجّع الفريم لآخر نسخة من الصفحة على GitHub. مفيش رجوع بعد كده.</p>
+ <input type="text" id="rsw" placeholder="اكتب كلمة: ريست" autocomplete="off" style="width:100%;max-width:none">
+ <button class="btn2" id="rsb" type="button" disabled style="margin-top:8px;border-color:rgba(230,100,100,.7);color:#e88">امسح كل حاجة ورجّع الفريم</button>
+</div>
+
 <div class="sec"><h2><i>🔗</i>ربط Google <span style="font-size:12px;color:rgba(244,237,224,.5);font-weight:400">(اختياري)</span></h2>
  <p class="note" style="margin:0 0 6px">بيعرض على الفريم مواعيد تقويمك، وعدد الإيميلات، وصور من مجلد في Drive.</p>
  <div class="step"><b>1</b><span>افتح <a id="gcopy" href="#" target="_blank">نسخة السكربت</a> وسجّل بحسابك، ودوس "إنشاء نسخة"</span></div>
@@ -204,6 +210,8 @@ function statusInfo(first){var A='٠١٢٣٤٥٦٧٨٩',ar=function(n){return St
  fetch('/api/motion.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var h=/"has":(true|false)/.exec(t),i=/"idle":(\d+)/.exec(t);if(!h||h[1]!=='true'){$('stm').textContent='مش موجود';return}var s=i?+i[1]:0;$('stm').textContent=s<90?'من '+ar(s)+' ثانية':s<5400?'من '+ar(Math.round(s/60))+' دقيقة':'من '+ar(Math.round(s/3600))+' ساعة'}).catch(function(){$('stm').textContent='—'});
  if(first)fetch('/index.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/FRAME_VER\s*=\s*(\d+)/.exec(t);$('stv').textContent=m?ar(m[1]):'—'}).catch(function(){});}
 statusInfo(true);setInterval(statusInfo,30000);
+$('rsw').oninput=function(){$('rsb').disabled=this.value.trim()!=='ريست'};
+$('rsb').onclick=function(){var b=$('rsb');if($('rsw').value.trim()!=='ريست')return;if(!confirm('متأكد؟ هيتمسح كل الصور والإعدادات ومش هترجع تاني.'))return;b.disabled=true;toast('بيعمل ريست…');fetch('/api/reset',{method:'POST',body:JSON.stringify({confirm:'RESET'})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){toast('تم الريست'+(j&&j.page==='updated'?' — والصفحة اتحدّثت لآخر نسخة':''));setTimeout(function(){location.reload()},6000)}).catch(function(){toast('الريست مانجحش',1);b.disabled=false})};
 $('updb').onclick=function(){var b=$('updb');b.disabled=true;fetch('/api/update-now',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;toast('الفريم بيفحص دلوقتي — لو فيه تحديث هيتبدّل خلال دقيقتين');setTimeout(updInfo,15000)}).catch(function(){toast('مانجحش',1)}).then(function(){setTimeout(function(){b.disabled=false},4000)})};
 $('badd').onclick=function(){var n=$('bn').value.trim(),d=$('bdt').value;if(!n||!d){toast('اكتب الاسم واختار التاريخ',1);return}var p=d.split('-');C.birthdays=C.birthdays||[];C.birthdays.push({n:n,m:+p[1],d:+p[2]});$('bn').value='';$('bdt').value='';drawBd();toast('اتضاف — متنساش تدوس حفظ')};
 function drawPhotos(list,total){$('pinfo').textContent='على الفريم '+total+' صورة'+(list.length?' — منهم '+list.length+' اتضافوا من هنا (تقدر تمسحهم)':'')+'. الصور اللي بتتبعت من تطبيق Frameo بتظهر لوحدها.';

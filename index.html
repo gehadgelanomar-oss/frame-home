@@ -2953,6 +2953,7 @@ function mergeCfg(X){X=X||{};
   if(X.adhan){if('on' in X.adhan)CFG.adhan=!!X.adhan.on;if(X.adhan.fajr)CFG.fajrVolume=+X.adhan.fajr;CFG.adhanNight=!!X.adhan.night;}
   if(typeof X.gasUrl==='string')CFG.gasUrl=X.gasUrl.trim();
   if(X.night)CFG.night=X.night;if(+X.dhikrMin)CFG.dhikrMin=+X.dhikrMin;if(X.birthdays)CFG.birthdays=X.birthdays;if(X.markets)CFG.markets=X.markets;if(X.autoTheme)CFG.autoTheme=X.autoTheme;if('ahly' in X)CFG.ahly=X.ahly;if('ahlyScore' in X)CFG.ahlyScore=X.ahlyScore;if(X.ahlyMatches)CFG.ahlyMatches=X.ahlyMatches;if('topMatches' in X)CFG.topMatches=X.topMatches;if('club' in X)CFG.club=X.club;if(typeof X.afKey==='string')CFG.afKey=X.afKey.trim();if(X.prio)CFG.prio=X.prio;}
+try{var _re=String(window.FRAMERESET||'');if(_re&&localStorage.getItem('fk_reset')!==_re){localStorage.clear();localStorage.setItem('fk_reset',_re);}}catch(e){}
 mergeCfg(window.FRAMECFG);
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function get(url,cb,tries){tries=tries||0;var x=new XMLHttpRequest();var retry=function(){if(tries<40)setTimeout(function(){get(url,cb,tries+1)},Math.min(60000,15000+tries*5000));};
@@ -3256,7 +3257,7 @@ function autoTheme(t){var a=CFG.autoTheme;if(a!=='day'&&a!=='hour')return;if(sto
   if(nt!==th){th=nt;document.body.setAttribute('data-theme',th);lastStyle=-1;tick(true);if(window.sky)sky();}}
 function setMk(){var m=CFG.markets||{};document.getElementById('mk').style.display=m.tiles===false?'none':'';document.getElementById('ticker').style.display=m.ticker===false?'none':'';}setMk();
 var qrT=null;function showQR(sec){var ip=window.FRAMEIP||'',b=document.getElementById('qrbx'),h;
-  if(ip){var url='http://'+ip+':8080',q=qrcode(0,'M');q.addData(url);q.make();
+  if(ip){var url='http://'+ip+':8080'+(window.FRAMEKEY?'/?k='+window.FRAMEKEY:''),q=qrcode(0,'M');q.addData(url);q.make();
     h='<h3>إعدادات الفريم</h3><p>صوّر الكود بكاميرا موبايلك<br>(لازم الموبايل يكون على نفس الواي فاي)</p><div class="code">'+q.createSvgTag({cellSize:6,margin:2,scalable:true})+'</div><div class="url">'+url+'</div>';}
   else h='<h3>الفريم مش متوصل بالواي فاي</h3><p>دوس على "الواي فاي" واختار شبكة البيت</p><br>';
   h+='<a class="bt" href="framehome://wifi">الواي فاي</a><span class="bt p" id="qrx">إغلاق</span>';
