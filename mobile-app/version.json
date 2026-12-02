@@ -1,7 +1,7 @@
 {
-  "versionCode": 8,
-  "versionName": "1.5.2",
-  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.5.2.apk",
-  "sha256": "b559bcc55338ba71dc5c15867786c1060c27fce88e58b8dd6fe33b9edcb90c0f",
-  "notes": "الأفقي: الساعة أعلى أقصى ما يمكن والاسم أكبر بمساحة محجوزة"
+  "versionCode": 11,
+  "versionName": "1.7.0",
+  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.7.0.apk",
+  "sha256": "60bac1129ae106b4717cea93ef20606d92f8ae6489f4642fd5639e924fb11270",
+  "notes": "إعدادات بالبطاقات، جولة ترحيب، علامة جديد، إشعار تجريبي، أيقونات حالة جنب الترس، شريط 3 أسواق في الأفقي"
 }
