@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versionName": "1.7.0",
-  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.7.0.apk",
-  "sha256": "60bac1129ae106b4717cea93ef20606d92f8ae6489f4642fd5639e924fb11270",
-  "notes": "إعدادات بالبطاقات، جولة ترحيب، علامة جديد، إشعار تجريبي، أيقونات حالة جنب الترس، شريط 3 أسواق في الأفقي"
+  "versionCode": 17,
+  "versionName": "1.10.1",
+  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.10.1.apk",
+  "sha256": "d680b939ecb75248f441ff7a720a25b744bdd53fa5265a718a24fc468e127fcd",
+  "notes": "مصحف المدينة بالتفسير الميسر وعلامة وقوف، أذكار وأدعية من حصن المسلم مع تنبيه الصباح والمساء، ورد وختمة وسبحة وقبلة، شريط جانبي للاختصارات، وطقس أنظف"
 }
