@@ -1,7 +1,7 @@
 {
-  "versionCode": 20,
-  "versionName": "1.12.0",
-  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.12.0.apk",
-  "sha256": "f2843ec3aada882cb5a1bb75ae55c39aaafa5c4b011f34fec416366991ef8472",
-  "notes": "الزكاة بعيارات الدهب، «ساعدني» وإعداد 3 خطوات وأوضاع جاهزة، سحب من الحافة، نقل الإعدادات بـQR أو نص، تقرير أسبوعي، والتلاوة بتكمّل والشاشة مقفولة"
+  "versionCode": 21,
+  "versionName": "1.12.1",
+  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.12.1.apk",
+  "sha256": "b5c614fd2eab7de830a740b34261fbef46dfd43bffee631f2891581db3df0790",
+  "notes": "إصلاح قفل التطبيق عند تحديث الموقع، والزكاة في الاختصارات"
 }
