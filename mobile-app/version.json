@@ -1,7 +1,7 @@
 {
-  "versionCode": 21,
-  "versionName": "1.12.1",
-  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.12.1.apk",
-  "sha256": "b5c614fd2eab7de830a740b34261fbef46dfd43bffee631f2891581db3df0790",
-  "notes": "إصلاح قفل التطبيق عند تحديث الموقع، والزكاة في الاختصارات"
+  "versionCode": 23,
+  "versionName": "1.12.3",
+  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.12.3.apk",
+  "sha256": "14f7427286167a2d7fa7bd9ff1aa825b91b643d417a19997a802c89457dcd1e5",
+  "notes": "رفيق يومك (الصلاة والمواعيد والأدوية وأسماء الله)، وويدجت، وثيمات النوادي تحت ناديك"
 }
