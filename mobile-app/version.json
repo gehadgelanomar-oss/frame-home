@@ -1,7 +1,7 @@
 {
-  "versionCode": 19,
-  "versionName": "1.11.0",
-  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.11.0.apk",
-  "sha256": "07d2f0384253ca06b92c6c6bf325dac95ec10efb7de3c926603a24236c2e56cd",
-  "notes": "رمضان وإمساكية، خمس قراء وتنزيل السور، تفسير ومصحف بوضع الكتاب، أذكار بعد الصلاة على الشاشة، تذكيرات صيام وكهف وورد، حاسبة زكاة، مشاركة الآية، وإصلاح أذان الخلفية"
+  "versionCode": 20,
+  "versionName": "1.12.0",
+  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.12.0.apk",
+  "sha256": "f2843ec3aada882cb5a1bb75ae55c39aaafa5c4b011f34fec416366991ef8472",
+  "notes": "الزكاة بعيارات الدهب، «ساعدني» وإعداد 3 خطوات وأوضاع جاهزة، سحب من الحافة، نقل الإعدادات بـQR أو نص، تقرير أسبوعي، والتلاوة بتكمّل والشاشة مقفولة"
 }
