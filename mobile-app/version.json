@@ -1,7 +1,7 @@
 {
-  "versionCode": 17,
-  "versionName": "1.10.1",
-  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.10.1.apk",
-  "sha256": "d680b939ecb75248f441ff7a720a25b744bdd53fa5265a718a24fc468e127fcd",
-  "notes": "مصحف المدينة بالتفسير الميسر وعلامة وقوف، أذكار وأدعية من حصن المسلم مع تنبيه الصباح والمساء، ورد وختمة وسبحة وقبلة، شريط جانبي للاختصارات، وطقس أنظف"
+  "versionCode": 19,
+  "versionName": "1.11.0",
+  "url": "https://github.com/gehadgelanomar-oss/frame-home/raw/main/mobile-app/FrameMobile-1.11.0.apk",
+  "sha256": "07d2f0384253ca06b92c6c6bf325dac95ec10efb7de3c926603a24236c2e56cd",
+  "notes": "رمضان وإمساكية، خمس قراء وتنزيل السور، تفسير ومصحف بوضع الكتاب، أذكار بعد الصلاة على الشاشة، تذكيرات صيام وكهف وورد، حاسبة زكاة، مشاركة الآية، وإصلاح أذان الخلفية"
 }
